@@ -1,0 +1,23 @@
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .dashboard-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1rem 0; }
+        .nav-tabs .nav-link { border-radius: 10px 10px 0 0; margin-right: 5px; }
+        .nav-tabs .nav-link.active { background-color: #667eea; color: white; border-color: #667eea; }
+        .card { border: none; box-shadow: 0 2px 10px rgba(0,0,0,0.1); border-radius: 15px; }
+        .vital-card { transition: transform 0.2s; }
+        .vital-card:hover { transform: translateY(-5px); }
+        .prescription-preview { max-width: 200px; max-height: 200px; border-radius: 10px; }
+        .upload-area { border: 2px dashed #667eea; border-radius: 15px; padding: 2rem; text-align: center; transition: border-color 0.3s; }
+        .upload-area:hover, .upload-area.dragover { border-color: #764ba2; background-color: #f0f2ff; }
+        .file-preview { max-width: 100%; max-height: 300px; margin-top: 1rem; border-radius: 10px; }
+        .upload-form-css{
+                display: flex;
+                /* justify-content: center; */
+                align-items: center;
+                flex-direction: column;
+        }
+        .input-file-report{
+                /* width: 52%; */
+                display: flex;
+                justify-content: center;
+                margin-top: 15px;
+        }

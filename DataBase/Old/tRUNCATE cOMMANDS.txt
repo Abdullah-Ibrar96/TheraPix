@@ -1,0 +1,43 @@
+TRUNCATE TABLE appointments;
+TRUNCATE TABLE cart;
+TRUNCATE TABLE comments;
+TRUNCATE TABLE contact_appointments;
+TRUNCATE TABLE contact_messages;
+TRUNCATE TABLE doctors;
+TRUNCATE TABLE items;
+TRUNCATE TABLE newsletter_subscribers;
+TRUNCATE TABLE our_gallery;
+TRUNCATE TABLE products;
+TRUNCATE TABLE professions;
+TRUNCATE TABLE users;
+TRUNCATE TABLE vision_of_wellness;
+
+
+<?php
+                                            include '../../assets/config.php';
+
+                                            $result = mysqli_query($conn, "SELECT * FROM doctors");
+                                            while ($row = mysqli_fetch_assoc($result)) {
+                                                echo "<td>{$row['id']}</td>
+                                                        <td>{$row['name']}</td>
+                                                        <td>{$row['expertise']}</td>
+                                                        <td>{$row['sub_expertise']}</td>
+                                                        ";
+                                            }
+                                            ?>
+                                            <td>
+                                                <?php
+                                                $sql = "SELECT u.id AS user_id,
+                                                        u.role AS urole,
+                                                        d.email AS doctor_email
+                                                        FROM users u
+                                                        JOIN doctors d ON u.id = d.id
+                                                        WHERE u.role = 'doctor'
+                                                        ";
+                                                $result = mysqli_query($conn, $sql);
+                                                $rowth = $result->fetch_assoc();
+                                                if ($rowth['urole'] === 'doctor'): ?>
+                                                    <a href="add_doctors_panel.php?email=<?= urlencode($rowth['doctor_email']); ?>" class="btn btn-border">
+                                                    Add Detail
+                                                    </a>
+                                                <?php endif; ?>
